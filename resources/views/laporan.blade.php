@@ -4,8 +4,8 @@
 @php($rp = fn ($n) => \App\Support\Fmt::rp($n))
 <div class="card">
     <form class="f">
-        <div><label>Dari</label><input type="date" name="awal" value="{{ $awal }}"></div>
-        <div><label>Sampai</label><input type="date" name="akhir" value="{{ $akhir }}"></div>
+        <div><label>Dari</label><input type="date" name="awal" value="{{ $awal }}" max="{{ now()->toDateString() }}"></div>
+        <div><label>Sampai</label><input type="date" name="akhir" value="{{ $akhir }}" max="{{ now()->toDateString() }}"></div>
         <div><label>Kategori</label><select name="kategori_id">
             <option value="">Semua (per periode)</option>
             @foreach ($kategori as $k)<option value="{{ $k->id }}" @selected(request('kategori_id') == $k->id)>{{ $k->nama }} ({{ strtolower($k->tipe) }})</option>@endforeach
