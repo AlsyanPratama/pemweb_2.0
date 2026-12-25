@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\{AnggaranController, AuthController, DashboardController, KategoriController, LaporanController, TransaksiController};
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
@@ -15,7 +15,16 @@ Route::middleware('guest')->group(function () {
 
 // Hanya untuk yang sudah masuk
 Route::middleware('auth')->group(function () {
-    // Sementara, akan diganti di Step 7
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan');
+
+    foreach (['transaksi' => TransaksiController::class, 'kategori' => KategoriController::class, 'anggaran' => AnggaranController::class] as $nama => $c) {
+        Route::get("/$nama", [$c, 'index']);
+        Route::post("/$nama", [$c, 'simpan']);
+        Route::delete("/$nama/{id}", [$c, 'hapus']);
+    }
+    Route::put('/transaksi/{id}', [TransaksiController::class, 'ubah']);
+    Route::put('/kategori/{id}', [KategoriController::class, 'ubah']);
+
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
