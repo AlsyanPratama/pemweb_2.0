@@ -485,3 +485,17 @@ a.ok {
 .err-text {
     color: var(--red)
 }
+
+
+
+nav a,
+.side .btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.side .btn {
+    justify-content: center;
+}
